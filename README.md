@@ -29,3 +29,17 @@ The resolver runs with one worker and 48 MiB configured for its two main DNS cac
 Unbound limits queries to roughly 10 per second per source IP, or 100 over ten seconds at a steady rate. Its limiter operates at second granularity. Devices behind the same NAT share the public source address. DNS Cookies validate the UDP return path to reduce reflection, and the per-source limits help with bursts. A distributed attack that saturates the link still needs mitigation at the VPS provider.
 
 Inspect service failures with `sudo journalctl -u unbound -u nginx -u systemd-timesyncd -b`.
+
+## Enable HTTPS
+
+After the A and AAAA records point to the VPS and HTTP works publicly on both IPs, allow inbound TCP 443 and run `sudo bash letsencrypt.sh`. The script requests a Let's Encrypt certificate for `ns.amsterdam.onlymoritz.de` with `moritz@onlymoritz.de` as the account email. It enables automatic renewal and reloads Nginx when the certificate changes. Keep TCP 80 reachable for ACME HTTP validation. The greeting remains available over HTTP and HTTPS.
+
+## Verify DNS from Windows PowerShell
+
+```powershell
+Resolve-DnsName ns.amsterdam.onlymoritz.de -Type A
+Resolve-DnsName ns.amsterdam.onlymoritz.de -Type AAAA
+Resolve-DnsName example.org -Type A -Server ns.amsterdam.onlymoritz.de -DnsOnly -NoHostsFile -TcpOnly
+```
+
+Replace the value after `-Server` with either VPS IP to test that address directly. `-TcpOnly` avoids relying on Windows DNS Cookie support.

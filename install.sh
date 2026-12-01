@@ -216,6 +216,11 @@ server {
     default_type text/html;
     charset utf-8;
     add_header X-Content-Type-Options nosniff always;
+    include /etc/nginx/it26-tls.d/*.conf;
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/lib/letsencrypt-it26;
+        try_files \$uri =404;
+    }
     location = / {
         return 200 '<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>IT26 Nameserver</title><style>body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#f4f7fb;color:#14243b;font-family:system-ui,sans-serif}h1{max-width:22ch;margin:0;overflow-wrap:anywhere;font-size:clamp(2rem,7vw,6rem);line-height:1.15}main{padding:1rem;text-align:center}p{margin:1rem 0 0;font-size:clamp(.875rem,2vw,1.125rem)}</style><main><h1>hallo, ich bin ein nameserver für IT26 der STAW :)</h1><p>Wer das liest ist Geflagmeiert!</p></main></html>';
     }
