@@ -9,7 +9,7 @@ Usage:
   sudo ./install.sh [--ipv4 VPS_IPV4] [--ipv6 VPS_IPV6]
 
 Public addresses are detected on the VPS. Override either address if necessary.
-Use a dedicated Debian 13 VPS with systemd. The installer prints DNS records and
+Use a dedicated Debian 13 or Ubuntu 26.04 VPS with systemd. The installer prints DNS records and
 firewall rules.
 HELP
 }
@@ -35,7 +35,7 @@ fi
 # shellcheck source=/dev/null
 . /etc/os-release
 case "$ID:$VERSION_ID" in
-    debian:13) ;;
+    debian:13|ubuntu:26.04) ;;
     *) echo "Unsupported distribution: $ID $VERSION_ID" >&2; exit 1 ;;
 esac
 if [[ $(ps -p 1 -o comm=) != systemd ]]; then
@@ -147,7 +147,7 @@ ipv6=${addresses[1]}
 
 export DEBIAN_FRONTEND=noninteractive
 apt-get -o APT::Update::Error-Mode=any update
-apt-get install -y --no-install-recommends unbound nginx dns-root-data dnsutils curl ca-certificates systemd-timesyncd
+apt-get install -y --no-install-recommends unbound nginx dns-root-data bind9-dnsutils curl ca-certificates systemd-timesyncd
 
 cat >"$work/unbound.conf" <<DNS
 server:

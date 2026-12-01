@@ -4,7 +4,8 @@ A small public DNS caching forwarder for classroom use. Unbound forwards cache m
 
 ## Install on a VPS
 
-Use a dedicated Debian 13 VPS running systemd, with `python3`, `ip`, and public IPv4 and IPv6 addresses assigned to its interfaces. Reserve UDP and TCP port 53 for Unbound and TCP port 80 for Nginx.
+Use a dedicated Debian 13 or Ubuntu 26.04 VPS running systemd, with `python3`, `ip`, and public IPv4 and IPv6 addresses assigned to its interfaces. Reserve UDP and TCP port 53 for Unbound and TCP port 80 for Nginx.
+On Ubuntu, the standard `universe` APT component supplies Unbound.
 
 ```sh
 sudo ./install.sh
